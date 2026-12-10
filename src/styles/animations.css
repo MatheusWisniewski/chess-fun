@@ -1,0 +1,182 @@
+/* Per-Piece Burst, Shockwave, Slash, Shards, Crown & Ember FX Overlays */
+
+@keyframes board-impact-shake {
+  0% { transform: translateY(var(--board-elevate)) rotateX(var(--board-tilt)) scaleY(var(--board-scale-y)) translate3d(0, 0, 0); }
+  25% { transform: translateY(var(--board-elevate)) rotateX(var(--board-tilt)) scaleY(var(--board-scale-y)) translate3d(-3px, 2px, 0); }
+  55% { transform: translateY(var(--board-elevate)) rotateX(var(--board-tilt)) scaleY(var(--board-scale-y)) translate3d(3px, -2px, 0); }
+  100% { transform: translateY(var(--board-elevate)) rotateX(var(--board-tilt)) scaleY(var(--board-scale-y)) translate3d(0, 0, 0); }
+}
+
+@keyframes check-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+.fx-burst {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(24px);
+}
+
+.fx-burst.fx-shockwave::before,
+.fx-burst.fx-shockwave::after {
+  content: '';
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  border: 3px solid rgba(236, 178, 72, 0.92);
+  animation: fx-ring-expand 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fx-burst.fx-shockwave::after {
+  border-width: 2px;
+  border-color: rgba(255, 240, 200, 0.85);
+  animation-delay: 65ms;
+}
+
+.fx-burst.fx-dust::before {
+  content: '';
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 222, 198, 0.72) 0%, rgba(236, 222, 198, 0.16) 58%, transparent 76%);
+  animation: fx-dust-puff 380ms ease-out forwards;
+}
+
+.fx-burst.fx-slash::before {
+  content: '';
+  position: absolute;
+  width: 112%;
+  height: 12%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #fff4cf, #e89b38, transparent);
+  transform: rotate(-38deg) scaleX(0.2);
+  animation: fx-slash-sweep 340ms cubic-bezier(0.18, 0.95, 0.25, 1) forwards;
+}
+
+.fx-burst.fx-shards::before,
+.fx-burst.fx-shards::after {
+  content: '';
+  position: absolute;
+  width: 16%;
+  height: 16%;
+  background: #d8c2a0;
+  border-radius: 3px;
+  box-shadow:
+    -24px -18px 0 -1px #a68b67,
+    24px -14px 0 0 #e6d4b7,
+    -18px 20px 0 0 #80684b,
+    22px 18px 0 -1px #cbb38f;
+  animation: fx-shards-fly 460ms ease-out forwards;
+}
+
+.fx-burst.fx-starburst::before {
+  content: '';
+  position: absolute;
+  width: 96%;
+  height: 96%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 20deg,
+    rgba(255, 224, 130, 0.88) 28deg,
+    transparent 36deg 80deg,
+    rgba(255, 245, 204, 0.9) 88deg,
+    transparent 96deg 140deg,
+    rgba(240, 178, 72, 0.86) 148deg,
+    transparent 156deg 200deg,
+    rgba(255, 232, 160, 0.9) 208deg,
+    transparent 216deg 260deg,
+    rgba(240, 178, 72, 0.85) 268deg,
+    transparent 276deg 320deg,
+    rgba(255, 245, 204, 0.88) 328deg,
+    transparent 336deg 360deg
+  );
+  border-radius: 50%;
+  animation: fx-star-spin 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fx-burst.fx-crown::before {
+  content: '';
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 148, 0.9) 0%, rgba(236, 175, 58, 0.45) 48%, transparent 72%);
+  animation: fx-crown-radiance 620ms ease-out forwards;
+}
+
+.fx-burst.fx-embers::before {
+  content: '';
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  border-radius: 50%;
+  background: #f5c969;
+  box-shadow:
+    -18px -22px 0 0 #ffe59e,
+    16px -26px 0 -1px #e59b3c,
+    -24px 8px 0 -1px #f8d88a,
+    22px 10px 0 0 #f0b14b,
+    0 -30px 0 0 #fff2c6;
+  animation: fx-embers-rise 520ms ease-out forwards;
+}
+
+.fx-burst.fx-castle-spark::before {
+  content: '';
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  border-radius: 14px;
+  border: 3px solid rgba(114, 198, 162, 0.9);
+  animation: fx-castle-pulse 480ms ease-out forwards;
+}
+
+@keyframes fx-ring-expand {
+  0% { transform: scale(0.32); opacity: 1; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes fx-dust-puff {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+@keyframes fx-slash-sweep {
+  0% { transform: rotate(-38deg) scaleX(0.15); opacity: 1; }
+  55% { transform: rotate(-38deg) scaleX(1.15); opacity: 0.95; }
+  100% { transform: rotate(-38deg) scaleX(1.3); opacity: 0; }
+}
+
+@keyframes fx-shards-fly {
+  0% { transform: scale(0.55) rotate(0deg); opacity: 1; }
+  100% { transform: scale(1.55) rotate(48deg); opacity: 0; }
+}
+
+@keyframes fx-star-spin {
+  0% { transform: scale(0.3) rotate(0deg); opacity: 1; }
+  60% { transform: scale(1.22) rotate(55deg); opacity: 0.92; }
+  100% { transform: scale(1.42) rotate(95deg); opacity: 0; }
+}
+
+@keyframes fx-crown-radiance {
+  0% { transform: scale(0.35); opacity: 1; }
+  50% { transform: scale(1.28); opacity: 0.95; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@keyframes fx-embers-rise {
+  0% { transform: translateY(6px) scale(0.6); opacity: 1; }
+  100% { transform: translateY(-28px) scale(1.25); opacity: 0; }
+}
+
+@keyframes fx-castle-pulse {
+  0% { transform: scale(0.65); opacity: 1; }
+  100% { transform: scale(1.32); opacity: 0; }
+}

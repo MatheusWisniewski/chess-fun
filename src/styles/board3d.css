@@ -1,0 +1,404 @@
+/* Unified CSS 3D Board Engine [P2, O2, S9]
+ * One DOM tree smoothly animates between 2D (0deg) and layered 2.5D/3D (48deg)
+ * without tearing down hit-targets, selection highlights, or drag/tap handlers.
+ */
+
+.board-stage {
+  --board-tilt: 0deg;
+  --board-scale-y: 1;
+  --board-elevate: 0px;
+  --piece-stand-opacity: 0;
+  --piece-flat-opacity: 1;
+  --piece-25d-scale: 0.72;
+  --lip-opacity: 0;
+
+  position: relative;
+  width: 100%;
+  max-width: min(520px, 60vh, 92vw);
+  margin: 0 auto;
+  perspective: 1180px;
+  perspective-origin: 50% 42%;
+  padding: 6px 8px 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.board-stage.view-25d {
+  --board-tilt: 42deg;
+  --board-scale-y: 0.94;
+  --board-elevate: -10px;
+  --piece-stand-opacity: 1;
+  --piece-flat-opacity: 0;
+  --piece-25d-scale: 1;
+  --lip-opacity: 1;
+  padding-top: 8px;
+  padding-bottom: 14px;
+}
+
+.board-camera {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  transform: translateY(var(--board-elevate)) rotateX(var(--board-tilt)) scaleY(var(--board-scale-y));
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.board-stage.board-shake .board-camera {
+  animation: board-impact-shake 240ms ease-out;
+}
+
+.board-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, var(--board-frame-top), var(--board-frame-lip));
+  box-shadow:
+    0 22px 46px rgba(18, 12, 6, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transform-style: preserve-3d;
+}
+
+/* Realistic 3D front tabletop lip emerging smoothly as the board tilts into 2.5D */
+.board-lip {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -18px;
+  height: 22px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, var(--board-frame-lip) 0%, #1c110a 100%);
+  transform-origin: top center;
+  transform: rotateX(-86deg);
+  opacity: var(--lip-opacity);
+  transition: opacity 420ms ease;
+  pointer-events: none;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
+}
+
+/* Outer-bevel board coordinates [P6] */
+.coord-files {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 4px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.coord-ranks {
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 4px;
+  width: 16px;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+}
+
+.coord-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--board-coord);
+  opacity: 0.84;
+  letter-spacing: 0.03em;
+}
+
+.board-grid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  border-radius: 6px;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.28);
+  transform-style: preserve-3d;
+}
+
+.board-pieces-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  pointer-events: none;
+  transform-style: preserve-3d;
+  z-index: 6;
+}
+
+.piece-slot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.board-square {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--board-sq-light);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.board-square.is-dark {
+  background: var(--board-sq-dark);
+}
+
+.board-square:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--accent-warm);
+  z-index: 4;
+}
+
+.board-square.is-last-move::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--board-highlight-last);
+  pointer-events: none;
+}
+
+.board-square.is-selected::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--board-highlight-selected);
+  pointer-events: none;
+}
+
+.board-square.is-king-check::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--board-highlight-check);
+  pointer-events: none;
+  animation: check-pulse 1.1s ease-in-out infinite;
+}
+
+/* Legal move target indicator */
+.legal-dot {
+  position: relative;
+  z-index: 2;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: var(--board-hint-dot);
+  pointer-events: none;
+  transition: transform 150ms ease;
+}
+
+.board-square:hover .legal-dot {
+  transform: scale(1.22);
+}
+
+.legal-capture-ring {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 5px solid var(--board-hint-ring);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Piece container — animated via WAAPI FLIP choreography */
+.piece-actor {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+
+.piece-actor.is-ghost {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+
+/* 2D Top-Down Medallion Sprite */
+.piece-2d-wrap {
+  position: absolute;
+  inset: 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: var(--piece-flat-opacity);
+  transform: scale(calc(0.92 + 0.08 * var(--piece-flat-opacity)));
+  transition: opacity 380ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.piece-2d-ring {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2.5px solid var(--side-white-ring);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.piece-actor.side-b .piece-2d-ring {
+  border-color: var(--side-black-ring);
+}
+
+.piece-2d-img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+
+/* 2.5D Multi-Layer Counter-Rotated Figurine Stack */
+.piece-25d-stand {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: 8%;
+  height: 132%;
+  transform-origin: 50% 88%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-1 * var(--board-tilt))) scale(var(--piece-25d-scale));
+  opacity: var(--piece-stand-opacity);
+  transition:
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 380ms ease;
+  pointer-events: none;
+}
+
+.piece-ground-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 10%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(14, 10, 6, 0.56) 0%, rgba(14, 10, 6, 0.18) 55%, transparent 78%);
+  transform: translateZ(1px);
+  opacity: var(--piece-stand-opacity);
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+
+.piece-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* 3 distinct Z-depth planes for genuine 2.5D parallax volume */
+.piece-layer-base {
+  transform: translateZ(2px);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.35));
+}
+
+.piece-layer-body {
+  transform: translateZ(9px);
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.24));
+}
+
+.piece-layer-crest {
+  transform: translateZ(18px);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22));
+}
+
+/* Subtle hover lift in both 2D and 2.5D for playable pieces */
+.board-square.is-playable:hover .piece-25d-stand {
+  transform: rotateX(calc(-1 * var(--board-tilt))) translateY(-4px) scale(calc(var(--piece-25d-scale) * 1.04));
+}
+
+.board-square.is-playable:hover .piece-2d-wrap {
+  transform: scale(1.06);
+}
+
+/* Accessibility piece-letter badge toggle [O6, O11] */
+.piece-letter-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 12;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.piece-letter-badge.side-w {
+  background: #fff8eb;
+  color: #2b2016;
+  border: 1.5px solid #b58333;
+}
+
+.piece-letter-badge.side-b {
+  background: #1c222e;
+  color: #edf4ff;
+  border: 1.5px solid #86b2d8;
+}
+
+@media (max-width: 600px) {
+  .board-frame {
+    padding: 15px;
+  }
+  .coord-files {
+    left: 15px;
+    right: 15px;
+    bottom: 2px;
+  }
+  .coord-ranks {
+    top: 15px;
+    bottom: 15px;
+    left: 2px;
+    width: 12px;
+  }
+  .board-stage.view-25d {
+    --board-tilt: 40deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-camera,
+  .piece-25d-stand,
+  .piece-2d-wrap,
+  .board-lip,
+  .piece-ground-shadow {
+    transition-duration: 80ms !important;
+  }
+}
