@@ -1,0 +1,22 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "matches",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "status", "order": "ASCENDING" },
+        { "fieldPath": "config.mode", "order": "ASCENDING" },
+        { "fieldPath": "clocks.turnStartedAtMs", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "users",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "familyId", "order": "ASCENDING" },
+        { "fieldPath": "ratings.rapid", "order": "DESCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
