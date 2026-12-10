@@ -1,0 +1,411 @@
+{
+  "themes": {
+    "royal-atelier": {
+      "id": "royal-atelier",
+      "label": "Royal Atelier",
+      "pieces": {
+        "k": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_k_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_k_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_k_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_k_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_k_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_k_crest.webp"
+            }
+          }
+        },
+        "q": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_q_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_q_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_q_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_q_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_q_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_q_crest.webp"
+            }
+          }
+        },
+        "r": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_r_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_r_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_r_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_r_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_r_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_r_crest.webp"
+            }
+          }
+        },
+        "b": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_b_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_b_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_b_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_b_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_b_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_b_crest.webp"
+            }
+          }
+        },
+        "n": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_n_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_n_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_n_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_n_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_n_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_n_crest.webp"
+            }
+          }
+        },
+        "p": {
+          "w": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/w_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/w_p_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/w_p_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/w_p_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/royal-atelier/2d/b_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/royal-atelier/25d/b_p_base.webp",
+              "body": "/assets/pieces/royal-atelier/25d/b_p_body.webp",
+              "crest": "/assets/pieces/royal-atelier/25d/b_p_crest.webp"
+            }
+          }
+        }
+      }
+    },
+    "storybook-woodcraft": {
+      "id": "storybook-woodcraft",
+      "label": "Storybook Woodcraft",
+      "pieces": {
+        "k": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_k_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_k_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_k_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_k_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_k_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_k_crest.webp"
+            }
+          }
+        },
+        "q": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_q_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_q_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_q_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_q_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_q_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_q_crest.webp"
+            }
+          }
+        },
+        "r": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_r_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_r_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_r_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_r_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_r_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_r_crest.webp"
+            }
+          }
+        },
+        "b": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_b_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_b_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_b_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_b_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_b_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_b_crest.webp"
+            }
+          }
+        },
+        "n": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_n_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_n_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_n_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_n_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_n_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_n_crest.webp"
+            }
+          }
+        },
+        "p": {
+          "w": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/w_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/w_p_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/w_p_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/w_p_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/storybook-woodcraft/2d/b_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/storybook-woodcraft/25d/b_p_base.webp",
+              "body": "/assets/pieces/storybook-woodcraft/25d/b_p_body.webp",
+              "crest": "/assets/pieces/storybook-woodcraft/25d/b_p_crest.webp"
+            }
+          }
+        }
+      }
+    },
+    "origami-garden": {
+      "id": "origami-garden",
+      "label": "Origami Garden",
+      "pieces": {
+        "k": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_k_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_k_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_k_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_k.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_k_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_k_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_k_crest.webp"
+            }
+          }
+        },
+        "q": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_q_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_q_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_q_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_q.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_q_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_q_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_q_crest.webp"
+            }
+          }
+        },
+        "r": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_r_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_r_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_r_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_r.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_r_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_r_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_r_crest.webp"
+            }
+          }
+        },
+        "b": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_b_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_b_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_b_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_b.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_b_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_b_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_b_crest.webp"
+            }
+          }
+        },
+        "n": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_n_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_n_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_n_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_n.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_n_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_n_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_n_crest.webp"
+            }
+          }
+        },
+        "p": {
+          "w": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/w_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/w_p_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/w_p_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/w_p_crest.webp"
+            }
+          },
+          "b": {
+            "sprite2d": "/assets/pieces/origami-garden/2d/b_p.webp",
+            "layers25d": {
+              "base": "/assets/pieces/origami-garden/25d/b_p_base.webp",
+              "body": "/assets/pieces/origami-garden/25d/b_p_body.webp",
+              "crest": "/assets/pieces/origami-garden/25d/b_p_crest.webp"
+            }
+          }
+        }
+      }
+    }
+  },
+  "contrastAudit": {
+    "royal-atelier": {
+      "whiteVsBlackSeparation": 3.63,
+      "whiteMeanRgb": [
+        189.4,
+        178.8,
+        161.5
+      ],
+      "blackMeanRgb": [
+        80.6,
+        84.0,
+        97.9
+      ],
+      "whiteAgainstDarkSquares": {
+        "lightModeDarkSquare": 1.57,
+        "darkModeDarkSquare": 5.35
+      },
+      "blackAgainstLightSquares": {
+        "lightModeLightSquare": 6.41,
+        "darkModeLightSquare": 1.83
+      }
+    },
+    "storybook-woodcraft": {
+      "whiteVsBlackSeparation": 3.7,
+      "whiteMeanRgb": [
+        170.2,
+        156.9,
+        139.1
+      ],
+      "blackMeanRgb": [
+        66.6,
+        66.5,
+        78.2
+      ],
+      "whiteAgainstDarkSquares": {
+        "lightModeDarkSquare": 1.23,
+        "darkModeDarkSquare": 4.18
+      },
+      "blackAgainstLightSquares": {
+        "lightModeLightSquare": 8.38,
+        "darkModeLightSquare": 2.4
+      }
+    },
+    "origami-garden": {
+      "whiteVsBlackSeparation": 3.38,
+      "whiteMeanRgb": [
+        185.8,
+        175.9,
+        159.2
+      ],
+      "blackMeanRgb": [
+        82.4,
+        86.4,
+        100.1
+      ],
+      "whiteAgainstDarkSquares": {
+        "lightModeDarkSquare": 1.52,
+        "darkModeDarkSquare": 5.17
+      },
+      "blackAgainstLightSquares": {
+        "lightModeLightSquare": 6.19,
+        "darkModeLightSquare": 1.77
+      }
+    }
+  }
+}
