@@ -1,0 +1,85 @@
+rules_version = '2';
+
+// Zero-Trust Security Rules for Hearth & Crown (chess-fun).
+// ALL mutations to matches, scores, ratings, invites, and family membership
+// are strictly denied from clients and executed exclusively through
+// authoritative Firebase Cloud Functions transactions.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isMatchParticipant(data) {
+      return isSignedIn() && (
+        (data.players.white != null && data.players.white.uid == request.auth.uid) ||
+        (data.players.black != null && data.players.black.uid == request.auth.uid)
+      );
+    }
+
+    function isFamilyMember(familyId) {
+      return isSignedIn() &&
+        familyId != null &&
+        exists(/databases/$(database)/documents/families/$(familyId)/members/$(request.auth.uid));
+    }
+
+    // Matches: read-only for participants (or family members when spectatable == true).
+    // Clients can NEVER write moves, clocks, results, or themes directly.
+    match /matches/{matchId} {
+      allow read: if isMatchParticipant(resource.data) ||
+        (resource.data.spectatable == true && isFamilyMember(resource.data.familyId));
+      allow write: if false;
+    }
+
+    // Public family-safe player profiles & ratings (NO email or PII stored here).
+    // Strictly written by Cloud Functions only.
+    match /users/{uid} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == uid ||
+        (resource.data.familyId != null && isFamilyMember(resource.data.familyId))
+      );
+      allow write: if false;
+    }
+
+    // Ratings & leaderboard snapshots: read-only for signed-in family members.
+    match /ratings/{docId} {
+      allow read: if isSignedIn() && isFamilyMember(resource.data.familyId);
+      allow write: if false;
+    }
+
+    // Match history summaries: read-only for participants or family members.
+    match /history/{historyId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid in resource.data.participantUids ||
+        isFamilyMember(resource.data.familyId)
+      );
+      allow write: if false;
+    }
+
+    // Families & membership directory: server-managed only.
+    match /families/{familyId} {
+      allow read: if isFamilyMember(familyId);
+      allow write: if false;
+
+      match /members/{memberUid} {
+        allow read: if isFamilyMember(familyId);
+        allow write: if false;
+      }
+    }
+
+    // Invite tokens and per-UID rate-limit buckets are strictly server-only (never readable by clients).
+    match /invites/{tokenHash} {
+      allow read, write: if false;
+    }
+
+    match /rateLimits/{bucketId} {
+      allow read, write: if false;
+    }
+
+    // Default deny everything else.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
