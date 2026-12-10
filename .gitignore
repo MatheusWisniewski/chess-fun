@@ -1,0 +1,12 @@
+node_modules/
+dist/
+functions/node_modules/
+functions/lib/
+.env
+.env.local
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*.tsbuildinfo
+.DS_Store
